@@ -22,6 +22,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.repository == 'tim-schillinger/thy-kingdom'   # the private source repo carries these files but never runs them (no recordings there, no Pages)
     timeout-minutes: 30
     steps:
       - name: Real app (main)
@@ -54,6 +55,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    if: github.repository == 'tim-schillinger/thy-kingdom'   # the private source repo carries these files but never runs them (no recordings there, no Pages)
     timeout-minutes: 10
     permissions:
       pages: write

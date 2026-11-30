@@ -1,4 +1,4 @@
-// TKC-003 ActionBar, spec 0.9 (frame-lock-7 part 2, C4, 3016 y): stacked, Back sits at the left edge and Skip at the right, the main button full width under them; a link under the primary stays under it. 0.8 (the link on Back and Skip's row) is retired. Spec 0.7 (the primary names where it goes, 52 px edged Back and Skip); 0.5: a walk's foot. Every button is TKC-006 (Back and Skip quiet, Next primary).
+// TKC-003 ActionBar, spec 0.12 (3552: the primary says "Next →", never the next step; 0.7 to 0.11 named it). Spec 0.9 (frame-lock-7 part 2, C4, 3016 y): stacked, Back sits at the left edge and Skip at the right, the main button full width under them; a link under the primary stays under it. 0.8 (the link on Back and Skip's row) is retired. Spec 0.7 (the primary names where it goes, 52 px edged Back and Skip); 0.5: a walk's foot. Every button is TKC-006 (Back and Skip quiet, Next primary).
 // The bottom padding is space-3 plus the phone's safe area (--safe-bottom; the Review drew 16 for a home bar).
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Button } from '../TKC-006-Button/Button';
@@ -9,7 +9,7 @@ export interface ActionBarProps {
   back?: boolean;
   skip?: boolean;
   next?: string;
-  /** 0.7 (571, 572): where the primary goes ("Proverb", "Question 2", "Still Open"). When given it replaces `next` and an arrow follows. Leave out for Complete, Done, Amen. */
+  /** 0.12 (3552): the primary's label with an arrow ("Next", or "Still Open"). When given it replaces `next` and an arrow follows. Leave out for Complete, Done, Amen. */
   to?: string;
   /** Completion foot (Day Complete): one primary with a second line, full width (862). */
   sub?: string;

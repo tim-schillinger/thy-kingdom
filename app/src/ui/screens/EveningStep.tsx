@@ -308,8 +308,8 @@ export function EveningStep({ route, nav }: { route: Extract<Route, { s: 'step' 
   const open = !ahead && mark === 'open';
   const last = i === steps.length - 1, rest = others().length;
   const walkWord = 'step' in stop || stop.end === 'still' ? 'Next' : 'Complete Evening Walk';
-  /** TKC-003 0.7 (571, 572): the primary names where it goes: the next step still open, "Still Open", or nothing when the walk ends (the button then says "Complete Evening Walk"). */
-  const nextTo = 'step' in stop ? STEP_NAMES[steps[stop.step]] : stop.end === 'still' ? 'Still Open' : undefined;
+  /** TKC-003 0.11 (552 y, Nov 28, reverses 571 and 572): the primary says "Next →" and never names the next step; "Still Open" keeps its words; nothing when the walk ends (the button then says "Complete Evening Walk"). */
+  const nextTo = 'step' in stop ? 'Next' : stop.end === 'still' ? 'Still Open' : undefined;
   /** 605: moving on from a skipped step marks it done. */
   const moveOn = () => { if (!ahead && mark === 'skipped') setMark(date, step, 'done', step === 'pm.classic' ? classicPlace(c, getHer(), date) : undefined); next(); };
   const ciDone = (state: 'done' | 'skipped') => {
@@ -324,13 +324,13 @@ export function EveningStep({ route, nav }: { route: Extract<Route, { s: 'step' 
   const anyCiDone = cis.some((x) => ciState(x) === 'done');
   const prayerNext = () => { if (prayerPart < 5) goPart(prayerPart + 1); else { if (prayerPart === 2 && !ahead) setMark(date, 'pm.prayer.kingdom', 'done'); finishStep('done'); } };
   const foot = step === 'pm.prayer' && prayerPart === 0 ? { back: false, skip: false, next: 'Begin', onNext: () => goPart(1) }
-    : step === 'pm.prayer' ? { back: true, skip: open, next: prayerPart < 5 ? 'Next' : walkWord, to: prayerPart < 5 ? (prayerPart === 2 && plan.list === 6 ? 'Requests' : PRAYER.parts[prayerPart].name) : nextTo, onBack: prayerPart > 1 ? () => goPart(prayerPart - 1) : () => go(i - 1), onSkip: () => finishStep('skipped'), onNext: prayerNext }
+    : step === 'pm.prayer' ? { back: true, skip: open, next: prayerPart < 5 ? 'Next' : walkWord, to: prayerPart < 5 ? 'Next' : nextTo, onBack: prayerPart > 1 ? () => goPart(prayerPart - 1) : () => go(i - 1), onSkip: () => finishStep('skipped'), onNext: prayerNext }
     : step === 'pm.checkin' && cv === 'more'
     ? { back: true, skip: false, next: walkWord, to: nextTo, onBack: () => go(i - 1), onNext: () => (ahead ? next() : finishStep(anyCiDone ? 'done' : 'skipped')) }
     : step === 'pm.checkin' && cis.length > 1 && !ahead && cv !== 'more' && ciState(cv) === 'open' ? { back: true, skip: true, next: 'Next', to: 'More Tonight?', onBack: () => go(i - 1), onSkip: () => ciDone('skipped'), onNext: () => ciDone('done') }
     : step === 'pm.checkin' && open ? { ...plainFoot, onSkip: () => ciDone('skipped'), onNext: () => ciDone('done') }
     : step === 'pm.meditate' && medAll ? {   // frame-lock-8 L6 (3182 y): questions 1–5 are Back and "Question N →" only (no Skip, no link under); question 6 is the step's own foot (Skip, and the main button per L1). A revisited night still walks the six questions (1872, 3017 y).
-        back: true, skip: q === 6 && plainFoot.skip, next: q < 6 ? 'Next' : plainFoot.next, to: q < 6 ? `Question ${q + 1}` : plainFoot.to,
+        back: true, skip: q === 6 && plainFoot.skip, next: q < 6 ? 'Next' : plainFoot.next, to: q < 6 ? 'Next' : plainFoot.to,
         onBack: q > 1 ? () => goQ(q - 1) : () => go(i - 1), onSkip: () => finishStep('skipped'), onNext: q < 6 ? () => goQ(q + 1) : plainFoot.onNext }
     : plainFoot;
 

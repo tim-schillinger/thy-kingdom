@@ -106,8 +106,8 @@ export function MorningStep({ route, nav }: { route: Extract<Route, { s: 'step' 
   const finish = (state: 'done' | 'skipped') => { if (!ahead && mark === 'open') setMark(date, step, state); next(); };
   const undo = () => removeMarks([`${date}|${step}`]);
   const dayLabel = date === t ? undefined : fmtShort(date);
-  /** TKC-003 0.7 (571, 572): the primary names where it goes. */
-  const nextTo = 'step' in stop ? STEP_NAMES[steps[stop.step]] : stop.end === 'still' ? 'Still Open' : undefined;
+  /** TKC-003 0.11 (552 y, Nov 28, reverses 571 and 572): the primary says "Next →" and never names the next step; "Still Open" keeps its words. */
+  const nextTo = 'step' in stop ? 'Next' : stop.end === 'still' ? 'Still Open' : undefined;
   /** TKC-003 0.7 H (605): moving on from a skipped step marks it done. */
   const moveOn = () => { if (!ahead && mark === 'skipped') setMark(date, step, 'done'); next(); };
 
